@@ -35,3 +35,17 @@ def read_root():
 @app.get("/api/todos")
 def get_todo():
     return todos_db
+
+class CreateTodo(BaseModel):
+    title: str
+
+# Todoを追加するAPI
+@app.post("/api/todos")
+def create_todo(createTodo: CreateTodo):
+    new_todo = Todo(
+        id = max([t.id for t in todos_db], default=0) + 1,
+        title = createTodo.title,
+        completed = False
+    )
+    todos_db.append(new_todo)
+    return new_todo
