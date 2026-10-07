@@ -16,7 +16,7 @@ app.add_middleware(
 
 # Todo1件のデータ構造を定義
 class Todo(BaseModel):
-    id; int
+    id: int
     title: str
     completed: bool = False
 

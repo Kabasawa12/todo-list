@@ -5,7 +5,7 @@ import './App.css'
 type Todo = {
   id: number
   title: string
-  description: string
+  description?: string
   completed: boolean
 }
 
@@ -13,6 +13,9 @@ function App() {
   // 2. API から取得した Todo リストを保持する State
   const [todos, setTodos] = useState<Todo[]>([])
   const [loading, setLoading] = useState<boolean>(true)
+
+  // 入力したテキストを保持するState
+  const [newTitle, setNewTitle] = useState<string>('')
 
   // 3. 画面が表示されたタイミングで Python API からデータを持ってくる
   useEffect(() => {
@@ -24,14 +27,48 @@ function App() {
       })
   }, [])
 
+  // 4. 追加ボタンが押された時に実行される関数
+  const handleAddTodo = () => {
+    if (!newTitle.trim()) return // 未入力なら何もしない
+
+    fetch('http://127.0.0.1:8000/api/todos', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json', // JSON形式で送信することを明示
+      },
+      body: JSON.stringify({ title: newTitle }), // 送信するデータをJSON形式に変換
+    })
+      .then((res) => res.json()) // レスポンスをJSON形式に変換
+      .then((newTodo: Todo) => {
+        // 1. todosのStateに新しいTodoを追加
+        setTodos([...todos, newTodo])
+        // 2. titleのStateを空にする
+        setNewTitle('')
+      })
+  }
+
   return (
-    <div style={{padding: '20px', fontFamily: 'sans-serif'}}>
+    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
       <h1>Todo アプリ</h1>
 
-      {loading ?(
-        <p >データを読み込み中...</p>
+      {/* 入力フォーム */}
+      <div style={{ marginBottom: '20px' }}>
+        <input
+          type="text"
+          placeholder="新しいTodoを入力..."
+          value={newTitle}
+          onChange={(e) => setNewTitle(e.target.value)}
+          style={{ padding: '8px', marginRight: '8px', width: '250px' }}
+        />
+        <button style={{ padding: '8px 16px' }} onClick={handleAddTodo}>
+          追加
+        </button>
+      </div>
+
+      {loading ? (
+        <p>データを読み込み中...</p>
       ) : (
-        <ul style={{listStyle: 'none', padding: 0}}>
+        <ul style={{ listStyle: 'none', padding: 0 }}>
           {todos.map((todo) => (
             <li
               key={todo.id}
@@ -40,8 +77,8 @@ function App() {
                 borderBottom: '1px solid #ccc',
                 textDecoration: todo.completed ? 'line-through' : 'none',
               }}
-            >        
-        {todo.completed ? '✅' : '❌'} {todo.title}
+            >
+              {todo.completed ? '✅' : '❌'} {todo.title}
             </li>
           ))}
         </ul>
