@@ -47,6 +47,20 @@ function App() {
       })
   }
 
+// タスクの終了状態を反映させる関数
+// メソッドはPATCHを使用し、サーバー側でタスクの完了状態を反転させる
+// シンプルな設計なため、headersは不要。サーバー側にIDだけを送信する
+  const handleCompletedTodo = (id: number) => {
+    fetch(`http://127.0.0.1:8000/api/todos/${id}`, {method: 'patch'})
+      .then((res) => res.json())
+      .then((updatedTodo: Todo) => {
+        // updateするTodoについて、IDが一致するTodoのみ、完了状態を更新する
+        setTodos(
+            todos.map((todo) => (todo.id === updatedTodo.id ? updatedTodo: todo))
+        );
+      });
+  }
+
   return (
     <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
       <h1>Todo アプリ</h1>
@@ -77,6 +91,7 @@ function App() {
                 borderBottom: '1px solid #ccc',
                 textDecoration: todo.completed ? 'line-through' : 'none',
               }}
+              onClick={() => handleCompletedTodo(todo.id)}
             >
               {todo.completed ? '✅' : '❌'} {todo.title}
             </li>
@@ -86,19 +101,5 @@ function App() {
     </div>
   )
 }
-
- // タスクの終了状態を反映させる関数
- // メソッドはPATCHを使用し、サーバー側でタスクの完了状態を反転させる
- // シンプルな設計なため、headersは不要。サーバー側にIDだけを送信する
-  const handlecompletedTodo = (id: number) => {
-    fetch(`http://127.0.0.1:8000/api/todos/${id}`, {method: 'patch'})
-      .then((res) => res.json())
-      .then((updatedTodo: Todo) => {
-        // updateするTodoについて、IDが一致するTodoのみ、完了状態を更新する
-        setTodos(
-            todos.map((todo) => (todo.id === updatedTodo.id ? updatedTodo: todo))
-        );
-      }
-  }
 
 export default App
