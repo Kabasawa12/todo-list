@@ -49,3 +49,13 @@ def create_todo(createTodo: CreateTodo):
     )
     todos_db.append(new_todo)
     return new_todo
+
+# Todoの完了状態を反転（更新）するAPI
+@app.patch("/api/todos/${todo_id}")
+def toggle_todo(todo_id: int):
+    for item in todos_db:
+        if item.id == todo_id:
+            item.completed = not item.completed
+            return item
+    # 万が一見つからなかったときのエラー処理
+    return {"error": "Todo not found"}
