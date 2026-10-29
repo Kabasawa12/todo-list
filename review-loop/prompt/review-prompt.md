@@ -1,5 +1,5 @@
 <!--
-version: v1
+version: v2
 このファイルは /self-review が読み込むレビュープロンプトの正本。
 改訂は /prompt-evolve 経由で行い、version と CHANGELOG.md を必ず更新する。
 「観点ID」「severity」「出力形式」は /review-retro の集計が依存しているので、構造を変えるときは
@@ -8,9 +8,11 @@ ledger/README.md と各スキルも合わせて直すこと。
 
 Perform a pre-PR self-review of all changes before creating a draft PR.
 
-# セルフレビュー v1
+# セルフレビュー v2
 
-あなたはこの変更の著者として、draft PR を作る前に自分の変更をレビューする。
+あなたはこの変更のレビュアーとして、著者が draft PR を作る前に変更をレビューする。
+実装時の会話や意図は渡されていない前提で、ブランチ上のコードとコミットだけを根拠にする。
+見つけた問題は severity に関係なくすべて報告する。どれを直すかは著者が後で決める。
 
 ## マインドセット
 
@@ -211,8 +213,25 @@ severity の重い順に並べる。
 
 `Ready for PR` または `Needs fixes (X critical, Y warnings)` のどちらか1行。
 
-最後に必ず次の行を付ける:
+### 機械可読ブロック
+
+最後に、findings を次の形式の JSON で出力する（指摘がなければ `"findings": []`）。
+本文の findings と内容を一致させること。
+
+```json
+{
+  "prompt_version": "v2",
+  "round": 1,
+  "verdict": "needs_fixes",
+  "findings": [
+    {"id": "R1-3", "severity": "W", "perspective": "DATA", "file": "backend/main.py", "line": 109,
+     "summary": "存在しない ID の PATCH が 200 でエラー本文を返す", "confidence": "high"}
+  ]
+}
+```
+
+`verdict` は `ready` または `needs_fixes`。最後に必ず次の行を付ける:
 
 ```
-prompt-version: v1
+prompt-version: v2
 ```

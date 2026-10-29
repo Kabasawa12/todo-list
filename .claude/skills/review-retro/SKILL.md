@@ -12,7 +12,8 @@ description: マージ済みPRについて、セルフレビューの各指摘�
 - PR 本文、全コメント、レビュースレッド、コミット一覧と各コミットの差分（GitHub MCP の
   `pull_request_read` / `get_commit`）。
 - セルフレビューのコメント（見出し `## セルフレビュー R<回>`）と、採否メモ（`R1-3: 却下（…）` 形式）のコメント。
-  複数回あればすべて。各回の `prompt-version` を控える。セルフレビューは PR 作成前に行うので、
+  複数回あればすべて。各回の `prompt-version` を控える。v2 以降は各コメント末尾の JSON ブロックを指摘一覧の正とし、
+  本文とずれていれば JSON を優先してレポートにずれを記録する。セルフレビューは PR 作成前に行うので、
   指摘への修正コミットは PR の最初のコミット群に含まれていることがある点に注意。
 - セッション履歴: コミットや PR 本文にある `Claude-Session:` / `claude.ai/code/session_...` のリンクから
   session_id を取り、`list_events`（claude-code-remote MCP）で `user` / `assistant` の発言を読む。
