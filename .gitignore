@@ -12,7 +12,3 @@ dist/
 # IDE / OS
 .vscode/
 .DS_Store
-
-# セルフレビューの一時保存（PR 作成時にコメントとして投稿する）
-review-loop/.pending/
-
