@@ -7,6 +7,9 @@ description: review-loop/ledger の蓄積と knowledge/ の文献メモ（また
 
 ## 1. 現状を読む
 
+**読むのも書くのも `main` の最新。** `review-loop/README.md` の「main への書き込み手順」の 1〜2 で main の作業場所を
+用意し、以下はすべてその中のファイルを読む（いま開いているブランチの `review-loop/` は古い可能性がある）。
+
 - `review-loop/prompt/review-prompt.md`（現行版）と `review-loop/prompt/CHANGELOG.md`
 - `review-loop/ledger/findings.jsonl` 全件、直近の `reports/PR-*.md`
 - `review-loop/knowledge/*.md` のうち「取り込み状況: 未」のもの、および会話で渡された文献
@@ -58,4 +61,5 @@ description: review-loop/ledger の蓄積と knowledge/ の文献メモ（また
   `prompt-version:` の例も合わせる。
 - `CHANGELOG.md` に版を追記（変更点・根拠・効果確認の方法）。
 - 取り込んだ / 見送った knowledge メモの「取り込み状況」を更新。
-- コミットして push（`prompt-evolve: v<N>`）。次の PR から新版が使われることをユーザーに伝える。
+- コミットメッセージ `prompt-evolve: v<N>` でコミットし、`main` に push する（手順は README）。
+  次に main から切るブランチから新版が使われることをユーザーに伝える。

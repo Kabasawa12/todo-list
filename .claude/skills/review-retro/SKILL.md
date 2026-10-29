@@ -42,13 +42,16 @@ ID は `M-<n>`。該当する観点IDも推定して付ける（どの観点で�
 
 ## 4. 書き出す
 
+**書き込み先は常に `main`。** `review-loop/README.md` の「main への書き込み手順」に従い、main の作業場所を
+別に用意してからその中で書く（いま開いているブランチには書かない）。
+
 - `review-loop/ledger/findings.jsonl` に1件1行で追記する（既に同じ id の行があれば置き換える）。
 - `review-loop/ledger/reports/PR-<n>.md` を作る。内容:
   - 概要（PR の目的、prompt-version、指摘数、採用率、見逃し数）
   - 指摘ごとの判定表（ID / 観点 / 重大度 / 結果 / 理由 / 根拠）
   - 見逃し一覧
   - **プロンプトへの示唆**（この PR だけから言えること。断定せず「仮説」として書く）
-- 変更をコミットし、push する（コミットメッセージ: `review-retro: PR #<n>`）。
+- コミットメッセージ `review-retro: PR #<n>` でコミットし、`main` に push する（手順は README）。
 
 ## 5. ユーザーへの報告
 
