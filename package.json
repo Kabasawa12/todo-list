@@ -5,5 +5,8 @@
     "dev": "concurrently \"npm run dev:back\" \"npm run dev:front\"",
     "dev:back": "cd backend && python -m uvicorn main:app --reload",
     "dev:front": "cd frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
   }
 }
