@@ -5,6 +5,13 @@
 | [milestones.md](milestones.md) | マイルストーン（M1〜M5）と期日 |
 | [wbs.csv](wbs.csv) | WBS（作業の一覧と予定工数）。元データはスプレッドシート |
 | [retrospectives/](retrospectives/) | 週・月の振り返り |
+| [system-architecture.drawio.svg](system-architecture.drawio.svg) | システム構成図（VS Code の Draw.io Integration で編集できる） |
+
+## システム構成図
+
+![システム構成図](system-architecture.drawio.svg)
+
+※ 今の backend は Todo をメモリ上のリストに保存している。SQLite につなぐのは TODOLIST-20 で行う。
 
 ## ガントチャート
 
