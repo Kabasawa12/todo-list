@@ -11,7 +11,7 @@ Todo を1件1行で保存する。
 | id | INTEGER | 不可 | 自動採番 | 主キー | Todo を見分ける番号 |
 | title | TEXT | 不可 | なし | 1〜200文字 | Todo の名前 |
 | completed | INTEGER | 不可 | 0 | 0 か 1 のみ | 完了したか（0 = 未完了、1 = 完了） |
-| start_date | TEXT | 可 | NULL | `YYYY-MM-DDTHH:MM` 形式（分まで）、due_date 以前 | 開始日時。**第一段階では使わない（常に NULL）**。第二段階で「明日から明後日までにやる」のような Todo に使う予定 |
+| start_date | TEXT | 可 | NULL | `YYYY-MM-DDTHH:MM` 形式（分まで）、due_date 以前 | 開始日時。**第一段階では使わない（常に NULL）**。第三段階で「明日から明後日までにやる」のような Todo に使う予定 |
 | due_date | TEXT | 可 | NULL | `YYYY-MM-DDTHH:MM` 形式（分まで） | 期限。例: `2026-12-24T18:00`。タイムゾーンなし（日本時間として扱う）。期限なしは NULL |
 | created_at | TEXT | 不可 | `strftime('%Y-%m-%dT%H:%M:%S', 'now', 'localtime')` | API からは変更しない | 作成日時を自動で入れる。例: `2026-11-21T12:00:00` |
 
@@ -67,7 +67,7 @@ DELETE FROM todos WHERE id = 1;
 |---|---|---|
 | カテゴリー機能 | categories テーブルと、todos と categories をつなぐ todo_categories テーブル（中間テーブル）を新しく作る。1つの Todo に複数のカテゴリーを付けられる。todos テーブルは変えない | TODOLIST-32、41 |
 | 検索・絞り込み | 列は増やさない。title・completed と、todo_categories の category_id の条件で SELECT する | TODOLIST-42、43 |
-| 開始日 | start_date は最初から列を作っておく（第一段階では常に NULL）。使い始めるときに API に項目を足す | 未定 |
+| 開始日 | start_date は最初から列を作っておく（第一段階では常に NULL）。使い始めるときに API に項目を足す | 第三段階（チケット未作成） |
 | カテゴリーの色 | categories に color 列を ALTER TABLE で足す（デフォルト `#FFFFFF` なので、前からあるカテゴリーは白になる） | TODOLIST-63（第三段階） |
 
 ### categories テーブル（案）
