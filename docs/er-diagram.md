@@ -32,3 +32,5 @@ categories ||--o{ todo_categories : "付けられる"
 - categories と todo_categories は第二段階（TODOLIST-32）で作る
 - categories.color は第三段階（TODOLIST-63）で足す
 - todos と categories は、中間テーブル todo_categories を挟んだ多対多（1つの Todo に複数のカテゴリー、1つのカテゴリーに複数の Todo）
+
+学習メモ: [docs\notes\er-diagram.md](docs\notes\er-diagram.md)
