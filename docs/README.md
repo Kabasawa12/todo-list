@@ -1,13 +1,27 @@
 # ドキュメント
 
+## 計画
+スケジュールと進み具合。
+
 | ファイル | 内容 |
 |---|---|
 | [milestones.md](milestones.md) | マイルストーン（M1〜M5）と期日 |
 | [wbs.csv](wbs.csv) | WBS（作業の一覧と予定工数）。元データはスプレッドシート |
+
+## 設計
+アプリ全体の構成から、データの細部へ。
+
+| ファイル | 内容 |
+|---|---|
+| [system-architecture.drawio.svg](system-architecture.drawio.svg) | システム構成図。アプリを作る部品と、部品どうしの通信 |
+| [table-definition.md](table-definition.md) | テーブル定義書。DB の各列のルール |
+| [er-diagram.md](er-diagram.md) | ER 図。テーブルどうしのつながり（テーブル定義書を図にしたもの） |
+
+## 振り返り・学習
+| ファイル | 内容 |
+|---|---|
 | [retrospectives/](retrospectives/) | 週・月の振り返り |
-| [system-architecture.drawio.svg](system-architecture.drawio.svg) | システム構成図（VS Code の Draw.io Integration で編集できる） |
-| [table-definition.md](table-definition.md) | テーブル定義書（SQLite の todos テーブル） |
-| [notes/](notes/) | 学習メモ（作業中に分からなかったことと、分かったこと） |
+| [notes/](notes/) | 学習メモ。作業中に分からなかったことと、分かったこと |
 
 ## システム構成図
 
