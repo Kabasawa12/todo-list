@@ -6,6 +6,8 @@
 | [wbs.csv](wbs.csv) | WBS（作業の一覧と予定工数）。元データはスプレッドシート |
 | [retrospectives/](retrospectives/) | 週・月の振り返り |
 | [system-architecture.drawio.svg](system-architecture.drawio.svg) | システム構成図（VS Code の Draw.io Integration で編集できる） |
+| [table-definition.md](table-definition.md) | テーブル定義書（SQLite の todos テーブル） |
+| [notes/](notes/) | 学習メモ（作業中に分からなかったことと、分かったこと） |
 
 ## システム構成図
 
