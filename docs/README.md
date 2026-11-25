@@ -16,6 +16,7 @@
 | [system-architecture.drawio.svg](system-architecture.drawio.svg) | システム構成図。アプリを作る部品と、部品どうしの通信 |
 | [table-definition.md](table-definition.md) | テーブル定義書。DB の各列のルール |
 | [er-diagram.md](er-diagram.md) | ER 図。テーブルどうしのつながり（テーブル定義書を図にしたもの） |
+| [class-design.md](class-design.md) | クラス設計。バックエンドで使うデータの形（モデル）と、DB を操作する関数 |
 
 ## 振り返り・学習
 | ファイル | 内容 |
