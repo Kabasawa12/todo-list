@@ -4,8 +4,37 @@
 テーブル定義書（[table-definition.md](table-definition.md)）の「DB の列と API の項目の対応」をもとにしている。
 
 ## クラス図
-
-（次回、Mermaid の classDiagram で書く）
+```mermaid
+classDiagram
+    class Todo {
+        +int id
+        +str title
+        +bool completed
+        +Optional~str~ due_date
+        +str created_at
+    }
+    class CreateTodo {
+        +str title
+        +Optional~str~ due_date
+    }
+    class TodoDB {
+        <<DB 操作の関数>>
+        +get_connection() Connection
+        +get_todos() list~Todo~
+        +get_todo(id: int) Optional~Todo~
+        +create_todo(data: CreateTodo) Todo
+        +update_todo(id: int, data: UpdateTodo) Optional~Todo~
+        +delete_todo(id: int) bool
+    }
+    class UpdateTodo {
+        +Optional~str~ title
+        +Optional~bool~ completed
+        +Optional~str~ due_date
+    }
+    TodoDB ..> Todo : 返す
+    TodoDB ..> CreateTodo : 受け取る
+    TodoDB ..> UpdateTodo : 受け取る
+```
 
 ## モデル
 
@@ -47,40 +76,7 @@
 |---|---|---|---|
 | get_connection() | なし | DB との接続 | todo.db につなぐ（ほかの関数が使う） |
 | get_todos() | なし | Todo のリスト | 全部の Todo を、作った順に取り出す |
-| get_todo(id) | id | Todo（見つからなければ None） | id で Todo を1件取り出す |
+| get_todo(id: int) | id | Todo（見つからなければ None） | id で Todo を1件取り出す |
 | create_todo(data: CreateTodo) | CreateTodo | 追加したTodo | 新しいTodoを追加する |
-| update_todo(id, data: UpdateTodo) | id/UpdateTodo | 変更したTodo（見つからなければ None） | Todoの情報を更新する |
-| delete_todo(id) | id | bool（消せたら True、見つからなければ False） | Todoを削除する |
-
-## クラス図
-```mermaid
-classDiagram
-    class Todo {
-        +int id
-        +str title
-        +bool completed
-        +Optional~str~ due_date
-        +str created_at
-    }
-    class CreateTodo {
-        +str title
-        +Optional~str~ due_date
-    }
-    class TodoDB {
-        <<DB 操作の関数>>
-        +get_connection() Connection
-        +get_todos() list~Todo~
-        +get_todo(id: int) Optional~Todo~
-        +create_todo(data: CreateTodo) Todo
-        +update_todo(id, data: UpdateTodo) Optional~Todo~
-        +delete_todo(id) bool
-    }
-    class UpdateTodo {
-        +Optional~str~ title
-        +Optional~bool~ completed
-        +Optional~str~ due_date
-    }
-    TodoDB ..> Todo : 返す
-    TodoDB ..> CreateTodo : 受け取る
-    TodoDB ..> UpdateTodo : 受け取る
-```
+| update_todo(id: int, data: UpdateTodo) | id/UpdateTodo | 変更したTodo（見つからなければ None） | Todoの情報を更新する |
+| delete_todo(id: int) | id | bool（消せたら True、見つからなければ False） | Todoを削除する |
