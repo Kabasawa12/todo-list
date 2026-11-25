@@ -43,4 +43,11 @@
 
 ## DB 操作の関数
 
-（次回書く）
+| 関数 | 受け取るもの（引数） | 返すもの（戻り値） | やること |
+|---|---|---|---|
+| get_connection() | なし | DB との接続 | todo.db につなぐ（ほかの関数が使う） |
+| get_todos() | なし | Todo のリスト | 全部の Todo を、作った順に取り出す |
+| get_todo(id) | id | Todo（見つからなければ None） | id で Todo を1件取り出す |
+| create_todo(data: CreateTodo) | CreateTodo | 追加したTodo | 新しいTodoを追加する |
+| update_todo(id, data: UpdateTodo) | id/UpdateTodo | 変更したTodo（見つからなければ None） | Todoの情報を更新する |
+| delete_todo(id) | id | bool（消せたら True、見つからなければ False） | Todoを削除する |
