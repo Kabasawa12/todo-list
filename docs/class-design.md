@@ -16,11 +16,11 @@
 | | completed | bool | ○ | DB の 0 / 1 を true / false にして返す |
 | | due_date | str または None | ○ | 期限なしは null |
 | | created_at | str | ○ | |
-| **CreateTodo**（追加で受け取る形） | title | str | ○ | 1〜20文字 |
+| **CreateTodo**（追加で受け取る形） | title | str | ○ | 1〜200文字 |
 | | due_date | str または None | 任意 | `YYYY-MM-DDTHH:MM` |
-| **UpdateTodo**（更新で受け取る形） | title | str または None | 任意 | 送るなら1〜20文字 |
+| **UpdateTodo**（更新で受け取る形） | title | str または None | 任意 | 送るなら1〜200文字 |
 | | completed | bool または None | 任意 | |
-| | due_date | str または None | `YYYY-MM-DDTHH:MM` | |
+| | due_date | str または None | 任意 | `YYYY-MM-DDTHH:MM` |
 
 - CreateTodo に id と created_at がないのは、DB が自動で入れるため
 - UpdateTodo は、どれか1つ以上を送る。全部未記入なら 422 を返す（TODOLIST-23 で実装）。送られなかった項目は、今の値のまま残す
