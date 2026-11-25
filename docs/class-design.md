@@ -51,3 +51,36 @@
 | create_todo(data: CreateTodo) | CreateTodo | 追加したTodo | 新しいTodoを追加する |
 | update_todo(id, data: UpdateTodo) | id/UpdateTodo | 変更したTodo（見つからなければ None） | Todoの情報を更新する |
 | delete_todo(id) | id | bool（消せたら True、見つからなければ False） | Todoを削除する |
+
+## クラス図
+```mermaid
+classDiagram
+    class Todo {
+        +int id
+        +str title
+        +bool completed
+        +Optional~str~ due_date
+        +str created_at
+    }
+    class CreateTodo {
+        +str title
+        +Optional~str~ due_date
+    }
+    class TodoDB {
+        <<DB 操作の関数>>
+        +get_connection() Connection
+        +get_todos() list~Todo~
+        +get_todo(id: int) Optional~Todo~
+        +create_todo(data: CreateTodo) Todo
+        +update_todo(id, data: UpdateTodo) Optional~Todo~
+        +delete_todo(id) bool
+    }
+    class UpdateTodo {
+        +Optional~str~ title
+        +Optional~bool~ completed
+        +Optional~str~ due_date
+    }
+    TodoDB ..> Todo : 返す
+    TodoDB ..> CreateTodo : 受け取る
+    TodoDB ..> UpdateTodo : 受け取る
+```
