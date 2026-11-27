@@ -17,6 +17,7 @@
 | [table-definition.md](table-definition.md) | テーブル定義書。DB の各列のルール |
 | [er-diagram.md](er-diagram.md) | ER 図。テーブルどうしのつながり（テーブル定義書を図にしたもの） |
 | [class-design.md](class-design.md) | クラス設計。バックエンドで使うデータの形（モデル）と、DB を操作する関数 |
+| [screen-transition.drawio.svg](screen-transition.drawio.svg) | 画面遷移図。画面の状態と、どの操作でどう変わるか |
 
 ## 振り返り・学習
 | ファイル | 内容 |
