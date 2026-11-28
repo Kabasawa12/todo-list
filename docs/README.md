@@ -18,12 +18,14 @@
 | [er-diagram.md](er-diagram.md) | ER 図。テーブルどうしのつながり（テーブル定義書を図にしたもの） |
 | [class-design.md](class-design.md) | クラス設計。バックエンドで使うデータの形（モデル）と、DB を操作する関数 |
 | [screen-transition.drawio.svg](screen-transition.drawio.svg) | 画面遷移図。画面の状態と、どの操作でどう変わるか |
+| [sequence.md](sequence.md) | シーケンス図。画面の操作のとき、ブラウザ・FastAPI・SQLite の間で何が行われるか |
 
 ## 振り返り・学習
 | ファイル | 内容 |
 |---|---|
 | [retrospectives/](retrospectives/) | 週・月の振り返り |
 | [notes/](notes/) | 学習メモ。作業中に分からなかったことと、分かったこと |
+| [notes/syntax-cheatsheet.md](notes/syntax-cheatsheet.md) | 書き方の早見表。JSON・SQL・Python の違い |
 
 ## システム構成図
 
