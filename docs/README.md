@@ -25,6 +25,7 @@
 |---|---|
 | [retrospectives/](retrospectives/) | 週・月の振り返り |
 | [notes/](notes/) | 学習メモ。作業中に分からなかったことと、分かったこと |
+| [notes/syntax-cheatsheet.md](notes/syntax-cheatsheet.md) | 書き方の早見表。JSON・SQL・Python の違い |
 
 ## システム構成図
 
